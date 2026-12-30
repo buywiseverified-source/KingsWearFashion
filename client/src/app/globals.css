@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  /* Brand gold, sampled from the logo (#dfbe71) */
+  /* The logo's black, so the logo blends into the header, footer and banners */
+  --color-ink: #070707;
+  --color-gold-100: #f8f0dc;
+  --color-gold-300: #ecd9a8;
+  --color-gold-400: #dfbe71;
+  --color-gold-500: #c9a24f;
+  --color-gold-600: #a8842f;
+  --color-gold-700: #8a6a22;
+  --color-gold-800: #6b511a;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+/* In the components layer so utility classes (e.g. bg-gold-400 on a .btn) can override these */
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center rounded-md bg-black px-5 py-2.5 text-sm font-medium text-white transition hover:bg-gold-700 disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center rounded-md border border-black/20 px-4 py-2 text-sm font-medium transition hover:border-black;
+  }
+
+  .input {
+    @apply w-full rounded-md border border-black/20 px-3 py-2 text-sm outline-none focus:border-gold-600;
+  }
+}
+
+/* The home-page tape measure unrolls from its metal tab on load */
+@keyframes tape-unroll {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.tape-unroll {
+  animation: tape-unroll 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape-unroll {
+    animation: none;
+  }
+}
